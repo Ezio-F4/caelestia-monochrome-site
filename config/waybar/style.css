@@ -1,0 +1,52 @@
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "Inter", "Noto Sans", sans-serif;
+  font-size: 11px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: rgba(12, 12, 12, 0.94);
+  color: #e8e8e6;
+}
+
+#workspaces,
+#clock,
+#pulseaudio,
+#network,
+#battery,
+#tray {
+  padding: 0 10px;
+  margin: 4px 2px;
+  border: 1px solid #30302e;
+  background: #151514;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  color: #777;
+}
+
+#workspaces button.active {
+  color: #f2f2ef;
+  background: #30302e;
+}
+
+#workspaces button:hover {
+  background: #252523;
+  box-shadow: none;
+}
+
+#clock {
+  color: #f2f2ef;
+}
+
+#battery.warning {
+  color: #c5c5c0;
+}
+
+#battery.critical {
+  color: #fff;
+  background: #454543;
+}
