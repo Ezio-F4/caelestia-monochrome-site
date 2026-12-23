@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090909">
-    <meta name="description" content="A calm, monochrome Hyprland desktop setup for Arch Linux and Ubuntu.">
-    <title>Caelestia Monochrome — a quieter Linux desktop</title>
+    <meta name="description" content="Explore a touch-friendly, monochrome Caelestia-inspired desktop simulation in your browser.">
+    <title>Caelestia Monochrome — interactive desktop preview</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
@@ -46,62 +46,72 @@
       <section class="preview-section section-wrap" id="preview">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">TAKE A CLOSER LOOK</p>
-            <h2>One setup.<br><span>Every screen.</span></h2>
+            <p class="eyebrow">STEP INSIDE THE DESKTOP</p>
+            <h2>The desktop,<br><span>at your fingertips.</span></h2>
           </div>
-          <p class="section-intro">Switch the preview to see the same grayscale language on a desktop or a phone-sized screen.</p>
+          <p class="section-intro">Use the live desktop right here. Tap the shell, open apps and panels, and try it from your phone with touch.</p>
         </div>
         <div class="preview-toolbar">
-          <span class="preview-label"><span class="live-dot"></span> LIVE PREVIEW</span>
-          <div class="view-switch" role="group" aria-label="Preview device">
-            <button type="button" class="view-button is-selected" data-view="desktop" aria-pressed="true">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="10.5" rx="1.5"></rect><path d="M7 17h6M10 13.5V17"></path></svg>
-              Desktop
-            </button>
-            <button type="button" class="view-button" data-view="phone" aria-pressed="false">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2"></rect><path d="M9 15.5h2"></path></svg>
-              Phone
-            </button>
+          <span class="preview-label"><span class="live-dot"></span> INTERACTIVE DESKTOP · TOUCH ENABLED</span>
+          <button class="preview-open button button-light" type="button" id="open-preview">Open full preview <span aria-hidden="true">⤢</span></button>
+        </div>
+        <div class="preview-stage" id="preview-stage">
+          <div class="caelestia-desktop" id="caelestia-desktop" aria-label="Interactive Caelestia-style desktop preview">
+            <div class="sim-wallpaper"></div>
+            <div class="sim-grain"></div>
+            <header class="sim-panel">
+              <button class="sim-brand" type="button" data-action="launcher" aria-label="Open app launcher">
+                <span class="sim-brand-mark">c</span><span>caelestia</span>
+              </button>
+              <nav class="sim-workspaces" aria-label="Virtual desktops">
+                <button class="sim-workspace is-active" type="button" data-workspace="1" aria-pressed="true">01</button>
+                <button class="sim-workspace" type="button" data-workspace="2" aria-pressed="false">02</button>
+                <button class="sim-workspace" type="button" data-workspace="3" aria-pressed="false">03</button>
+                <button class="sim-workspace" type="button" data-workspace="4" aria-pressed="false">04</button>
+              </nav>
+              <div class="sim-panel-actions">
+                <button class="sim-panel-button sim-weather-button" type="button" data-action="dashboard" aria-label="Open dashboard">◌ <span>12°</span></button>
+                <button class="sim-panel-button" type="button" data-action="quick-settings" aria-label="Open quick settings">◐</button>
+                <button class="sim-panel-button" type="button" data-action="notifications" aria-label="Open notifications">◷</button>
+                <button class="sim-clock-button" type="button" data-action="dashboard" aria-label="Open calendar and dashboard">
+                  <span id="sim-date">MON 22 DEC</span><strong id="sim-time">17:42</strong>
+                </button>
+              </div>
+            </header>
+            <div class="sim-welcome">
+              <p class="sim-welcome-date" id="sim-long-date">MONDAY · DECEMBER 22</p>
+              <time class="sim-big-clock" id="sim-big-clock">17<span>:</span>42</time>
+              <p class="sim-welcome-message">A little more focus. A little less noise.</p>
+            </div>
+            <aside class="sim-weather-card" aria-label="Weather widget">
+              <span class="sim-weather-icon">◒</span><span><strong>12°</strong><small>Clouds &amp; silver linings</small></span>
+              <span class="sim-weather-place">LOCAL</span>
+            </aside>
+            <div class="sim-window-layer" id="sim-window-layer" aria-live="polite"></div>
+            <section class="sim-popover" id="sim-popover" aria-label="Desktop panel" hidden></section>
+            <div class="sim-dock" role="toolbar" aria-label="Desktop apps">
+              <button class="sim-dock-button sim-launcher-button" type="button" data-action="launcher" aria-label="Applications">◈</button>
+              <span class="sim-dock-divider"></span>
+              <button class="sim-dock-button" type="button" data-app="Files" aria-label="Open Files">▧</button>
+              <button class="sim-dock-button" type="button" data-app="Browser" aria-label="Open Browser">◉</button>
+              <button class="sim-dock-button" type="button" data-app="Terminal" aria-label="Open Terminal">&gt;_</button>
+              <button class="sim-dock-button" type="button" data-app="Music" aria-label="Open Music">♫</button>
+              <span class="sim-dock-divider"></span>
+              <button class="sim-dock-button" type="button" data-app="Settings" aria-label="Open Settings">⚙</button>
+            </div>
+            <div class="sim-hint"><span class="sim-touch-icon">↗</span> Tap the desktop to explore · drag windows · works with touch</div>
+            <div class="sim-toast" id="sim-toast" role="status" aria-live="polite"></div>
           </div>
         </div>
-        <div class="preview-stage" id="preview-stage" data-view="desktop">
-          <div class="device-frame desktop-frame" aria-label="Desktop workspace preview">
-            <div class="screen desktop-screen">
-              <div class="wallpaper-shape shape-large"></div>
-              <div class="wallpaper-shape shape-small"></div>
-              <div class="desktop-topbar">
-                <span class="topbar-brand"><span class="tiny-mark">C</span> caelestia</span>
-                <span class="workspace-dots"><b></b><b></b><b></b><b></b></span>
-                <span class="topbar-status">22 DEC&nbsp;&nbsp; 17:42&nbsp;&nbsp; ◐</span>
-              </div>
-              <div class="desktop-center">
-                <p class="desktop-date">MONDAY, DECEMBER 22</p>
-                <p class="desktop-clock">17<span>:</span>42</p>
-                <p class="desktop-greeting">A little more focus. A little less noise.</p>
-              </div>
-              <div class="desktop-dock">
-                <span class="dock-icon active-icon">⌂</span><span class="dock-icon">▤</span><span class="dock-icon">⌘</span><span class="dock-icon">◉</span><span class="dock-divider"></span><span class="dock-icon">⚙</span>
-              </div>
-              <div class="desktop-hint"><kbd>SUPER</kbd><span>+</span><kbd>ENTER</kbd><span>to open terminal</span></div>
-            </div>
-            <div class="device-base"></div>
+        <p class="preview-note">Touch-friendly desktop simulation inspired by the <a href="https://github.com/caelestia-dots/shell">Caelestia shell</a>. Apps are illustrative; this does not connect to a real PC or run a Linux session.</p>
+        <dialog class="preview-dialog" id="preview-dialog" aria-label="Expanded desktop preview">
+          <div class="preview-dialog-bar">
+            <span><span class="live-dot"></span> CAELESTIA DESKTOP PREVIEW</span>
+            <button class="preview-close" type="button" id="close-preview" aria-label="Close preview">×</button>
           </div>
-          <div class="device-frame phone-frame" aria-label="Phone-sized workspace preview">
-            <div class="phone-screen">
-              <div class="phone-island"></div>
-              <div class="phone-status"><span>9:41</span><span>◔ ◔ ▰</span></div>
-              <div class="phone-wallpaper-shape"></div>
-              <div class="phone-copy">
-                <p>MONDAY<br>DECEMBER 22</p>
-                <strong>17<span>:</span>42</strong>
-                <span class="phone-weather">◌ &nbsp; A clear head, a clear sky.</span>
-              </div>
-              <div class="phone-shortcuts"><span>◉</span><span>⌘</span><span>◌</span><span>⌂</span></div>
-              <div class="phone-home"></div>
-            </div>
-          </div>
-        </div>
-        <p class="preview-note">A visual concept preview. The included configs are designed for Hyprland on Linux.</p>
+          <div class="preview-dialog-body" id="preview-dialog-body"></div>
+          <p class="preview-dialog-help">Touch the desktop to open panels and apps. Drag a window by its title bar.</p>
+        </dialog>
       </section>
 
       <section class="features section-wrap">
@@ -147,7 +157,7 @@
 
     <footer class="site-footer">
       <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">C</span><span>CAELES<span class="wordmark-light">TIA</span></span></a>
-      <p>Independent community project. Not affiliated with the Caelestia upstream project.</p>
+      <p>Community project · Inspired by the <a href="https://github.com/caelestia-dots/caelestia">Caelestia dotfiles</a> and <a href="https://github.com/caelestia-dots/shell">shell</a>. <a href="https://github.com/caelestia-dots/caelestia/fork">Fork the original</a>.</p>
       <span>BUILT FOR LINUX · 2026</span>
     </footer>
   </body>

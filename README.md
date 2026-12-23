@@ -1,12 +1,14 @@
 # Caelestia Monochrome
 
-A monochrome Hyprland starter setup for Arch Linux and Ubuntu, with an interactive desktop/phone concept preview on GitHub Pages.
+A monochrome Hyprland starter setup for Arch Linux and Ubuntu, with a touch-friendly interactive desktop simulation on GitHub Pages.
 
 > Independent community project inspired by the Caelestia desktop aesthetic; not affiliated with the Caelestia upstream project.
 
+The original [Caelestia dotfiles](https://github.com/caelestia-dots/caelestia) and [Caelestia shell](https://github.com/caelestia-dots/shell) remain upstream. This repository is a browser preview and starter config, not a GitHub fork and not a remote desktop connection. To create a real fork, use GitHub's [Fork button](https://github.com/caelestia-dots/caelestia/fork) while signed in.
+
 ## Preview
 
-The site is deployed from `main` with GitHub Actions at [Ezio-F4.github.io/caelestia-monochrome-site](https://ezio-f4.github.io/caelestia-monochrome-site/). It includes a responsive desktop/phone mockup and distro-specific setup instructions.
+The site is deployed from `main` with GitHub Actions at [Ezio-F4.github.io/caelestia-monochrome-site](https://ezio-f4.github.io/caelestia-monochrome-site/). Open the full preview on any screen, then use touch or a mouse to open the launcher, workspaces, quick settings, notifications, and simulated app windows. The preview does not run Linux apps or stream your PC.
 
 ## Install
 
